@@ -38,7 +38,7 @@ export default function IssuePage() {
         {hotels.map((hotel, index) => (
           <article
             key={hotel.id}
-            className="bg-paper p-5 min-h-52 flex flex-col justify-between rise"
+            className="bg-[var(--paper)] p-5 min-h-52 flex flex-col justify-between rise"
             style={{ animationDelay: `${index * 80}ms` }}
           >
             <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
