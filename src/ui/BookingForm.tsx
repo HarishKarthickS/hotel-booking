@@ -47,12 +47,12 @@ export function BookingForm({
       setError(
         caught instanceof StayError
           ? caught.message
-          : "Could not hold the room. Check the dates.",
+          : "Could not book this room. Check the dates.",
       );
       return;
     }
     if (!given.trim() || !family.trim() || !email.trim()) {
-      setError("Name and a real-looking email, please.");
+      setError("Enter your name and email to confirm.");
       return;
     }
     const id = newBookingId();
@@ -71,30 +71,37 @@ export function BookingForm({
   }
 
   const field =
-    "w-full bg-seat border border-navy px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-twa";
+    "w-full rounded-md bg-card border border-line px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-action";
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5 max-w-xl">
-      <p className="text-mute">
-        {formatStayRange(stay)} · {formatMoney(total)} · name only, no fare
-        ticket charged.
+    <form
+      onSubmit={onSubmit}
+      className="flex flex-col gap-5 max-w-xl rounded-lg bg-card p-5 ring-1 ring-line shadow-sm"
+    >
+      <p className="text-mute text-sm">
+        {formatStayRange(stay)} · {formatMoney(total)} · demo hold, no card
+        charged.
       </p>
       <label className="flex flex-col gap-1">
-        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
-          Given name
-        </span>
-        <input className={field} value={given} onChange={(e) => setGiven(e.target.value)} required />
+        <span className="text-sm font-semibold">First name</span>
+        <input
+          className={field}
+          value={given}
+          onChange={(e) => setGiven(e.target.value)}
+          required
+        />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
-          Family name
-        </span>
-        <input className={field} value={family} onChange={(e) => setFamily(e.target.value)} required />
+        <span className="text-sm font-semibold">Last name</span>
+        <input
+          className={field}
+          value={family}
+          onChange={(e) => setFamily(e.target.value)}
+          required
+        />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
-          Contact
-        </span>
+        <span className="text-sm font-semibold">Email</span>
         <input
           type="email"
           className={field}
@@ -104,9 +111,7 @@ export function BookingForm({
         />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
-          Pax
-        </span>
+        <span className="text-sm font-semibold">Guests</span>
         <input
           type="number"
           min={1}
@@ -117,12 +122,12 @@ export function BookingForm({
           required
         />
       </label>
-      {error ? <p className="text-twa-deep">{error}</p> : null}
+      {error ? <p className="text-sm text-red-700">{error}</p> : null}
       <button
         type="submit"
-        className="h-12 bg-twa text-navy font-[family-name:var(--font-display)] tracking-wide hover:bg-navy hover:text-twa"
+        className="h-12 rounded-md bg-blue-action text-white font-bold hover:bg-blue-hover"
       >
-        CONFIRM HOLD
+        Confirm booking · {formatMoney(total)}
       </button>
     </form>
   );

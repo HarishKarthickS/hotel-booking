@@ -13,24 +13,26 @@ export default function ConfirmationPage() {
 
   if (!ready) {
     return (
-      <div className="px-5 sm:px-8 py-16">
-        <p className="text-mute">Checking held PNRs…</p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16">
+        <p className="text-mute">Loading booking…</p>
       </div>
     );
   }
 
   if (!booking) {
     return (
-      <div className="px-5 sm:px-8 py-16 max-w-2xl">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl leading-none text-navy">
-          That PNR is not in this copy.
+      <div className="mx-auto max-w-2xl px-5 sm:px-8 py-16">
+        <h1 className="text-3xl font-extrabold leading-tight">
+          Booking not found
         </h1>
         <p className="mt-4 text-mute leading-7">
-          Holds live in this browser. If you cleared storage, the strip is blank
-          on purpose.
+          Holds live in this browser. If you cleared storage, the list is empty.
         </p>
-        <Link href="/search" className="inline-block mt-6 text-twa uppercase tracking-widest text-xs">
-          Back to the fare table
+        <Link
+          href="/search"
+          className="inline-block mt-6 text-sm font-bold text-blue-action no-underline hover:underline"
+        >
+          Back to search
         </Link>
       </div>
     );
@@ -40,26 +42,29 @@ export default function ConfirmationPage() {
   const hotel = room ? hotelById(room.hotelId) : undefined;
 
   return (
-    <div className="px-5 sm:px-8 py-16 max-w-2xl">
-      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
-        Confirmed · {booking.id}
-      </p>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl leading-none mt-3 text-navy">
-        {booking.guest.given}, seat held.
+    <div className="mx-auto max-w-2xl px-5 sm:px-8 py-16">
+      <p className="text-sm font-semibold text-ok">Confirmed · {booking.id}</p>
+      <h1 className="text-3xl font-extrabold mt-2 leading-tight">
+        Your stay is booked, {booking.guest.given}.
       </h1>
-      <p className="mt-6 leading-8">
-        {room?.name} at {hotel?.name}, {hotel?.place}.{" "}
-        {formatStayRange(booking.stay)} for {booking.guests} pax.{" "}
-        {formatMoney(booking.total)}, listed, charged nowhere.
-      </p>
-      <p className="mt-5 stub inline-block text-[10px] tracking-[0.2em] uppercase font-[family-name:var(--font-display)] px-4 py-2">
-        PAX COPY
-      </p>
-      <div className="mt-8 flex gap-6 text-[11px] tracking-[0.24em] uppercase">
-        <Link href="/stays" className="text-twa">
-          Open held PNR
+      <div className="mt-6 rounded-lg bg-card p-5 ring-1 ring-line">
+        <p className="font-bold">
+          {room?.name} at {hotel?.name}
+        </p>
+        <p className="mt-2 text-mute">
+          {hotel?.place} · {formatStayRange(booking.stay)} · {booking.guests}{" "}
+          {booking.guests === 1 ? "guest" : "guests"}
+        </p>
+        <p className="mt-3 font-extrabold">{formatMoney(booking.total)}</p>
+        <p className="mt-1 text-sm text-mute">Demo hold — nothing was charged.</p>
+      </div>
+      <div className="mt-8 flex gap-6 text-sm font-bold">
+        <Link href="/stays" className="text-blue-action no-underline hover:underline">
+          View bookings
         </Link>
-        <Link href="/search">Find another night</Link>
+        <Link href="/search" className="no-underline hover:underline">
+          Search again
+        </Link>
       </div>
     </div>
   );

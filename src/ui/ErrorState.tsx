@@ -6,14 +6,12 @@ export function ErrorState({
   body: string;
 }) {
   return (
-    <div className="mt-8 bg-twa text-navy px-5 py-6">
-      <p className="text-[10px] tracking-[0.28em] uppercase opacity-80">
-        Irregular
+    <div className="mt-8 rounded-lg bg-card px-5 py-6 ring-1 ring-line">
+      <p className="text-xs font-semibold uppercase tracking-wide text-blue">
+        Something went wrong
       </p>
-      <h2 className="font-[family-name:var(--font-display)] text-2xl mt-2">
-        {title}
-      </h2>
-      <p className="mt-3 leading-7">{body}</p>
+      <h2 className="text-xl font-bold mt-2">{title}</h2>
+      <p className="mt-3 leading-7 text-mute">{body}</p>
     </div>
   );
 }

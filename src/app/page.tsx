@@ -1,75 +1,66 @@
 import Link from "next/link";
 import { ColorPlate } from "@/ui/ColorPlate";
+import { DateSearch } from "@/ui/DateSearch";
 import { hotels } from "@/data";
 
 const toneCycle = ["harbor", "grove", "river", "lagoon"] as const;
 
 export default function IssuePage() {
   return (
-    <div className="px-5 sm:px-8 pb-12">
-      <section className="mt-8 grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-8 lift">
-          <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
-            Worldwide hotel fares · pocket edition
-          </p>
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.8rem,4.5vw,3.2rem)] leading-none mt-2 text-navy">
-            Four stations. Seats that actually fill.
+    <div>
+      <section className="bg-blue pb-10 pt-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h1 className="text-white text-[clamp(1.6rem,3.5vw,2.25rem)] font-extrabold leading-tight max-w-2xl">
+            Find stays for your dates
           </h1>
-          <p className="mt-4 max-w-xl text-mute leading-7">
-            Read the route list, then price nights in a fare table. If the Pilot
-            Room is taken on a Friday, it is taken.
+          <p className="mt-2 text-white/80 max-w-xl text-sm sm:text-base">
+            Search four houses and eight rooms. Inventory is mock — rooms still
+            run out.
           </p>
-          <Link
-            href="/search"
-            className="inline-block mt-6 bg-twa text-navy px-4 py-2 font-[family-name:var(--font-display)] text-sm no-underline hover:bg-navy hover:text-twa"
-          >
-            OPEN FARE TABLE
-          </Link>
-        </div>
-        <div className="lg:col-span-4 lift border-2 border-navy bg-seat p-4" style={{ animationDelay: "80ms" }}>
-          <p className="text-[10px] tracking-[0.28em] uppercase text-twa mb-3">
-            Livery index
-          </p>
-          <ColorPlate tone="harbor" caption="Harbor · TWA orange" className="h-8" />
-          <ColorPlate tone="grove" caption="Garden · navy mid" className="h-8 mt-2" />
-          <ColorPlate tone="river" caption="Cliff · midnight navy" className="h-8 mt-2" />
-          <ColorPlate tone="lagoon" caption="Attic · deep orange" className="h-8 mt-2" />
+          <div className="mt-6">
+            <DateSearch />
+          </div>
         </div>
       </section>
 
-      <section className="mt-12 border-2 border-navy">
-        <div className="grid grid-cols-12 bg-navy text-seat text-[10px] tracking-[0.24em] uppercase">
-          <span className="col-span-2 px-3 py-2">Code</span>
-          <span className="col-span-4 px-3 py-2">House</span>
-          <span className="col-span-3 px-3 py-2 hidden sm:block">Station</span>
-          <span className="col-span-6 sm:col-span-3 px-3 py-2">Notes</span>
-        </div>
-        {hotels.map((hotel, index) => (
-          <article
-            key={hotel.id}
-            className="grid grid-cols-12 border-t border-navy-line bg-sheet even:bg-seat lift"
-            style={{ animationDelay: `${index * 60}ms` }}
-          >
-            <p className="col-span-2 px-3 py-4 font-[family-name:var(--font-display)] text-twa text-sm">
-              {hotel.issue.slice(0, 3).toUpperCase()}
-            </p>
-            <h2 className="col-span-4 px-3 py-4 text-lg font-semibold leading-tight">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-14">
+        <section className="mt-10">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-xl font-bold">Places to stay</h2>
+            <Link
+              href="/search"
+              className="text-sm font-bold text-blue-action no-underline hover:underline"
+            >
+              Search all rooms
+            </Link>
+          </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {hotels.map((hotel, index) => (
               <Link
+                key={hotel.id}
                 href={`/search?place=${encodeURIComponent(hotel.place)}`}
-                className="no-underline hover:text-twa"
+                className="group rounded-lg bg-card ring-1 ring-line overflow-hidden no-underline shadow-sm hover:shadow-md transition-shadow lift"
+                style={{ animationDelay: `${index * 50}ms` }}
               >
-                {hotel.name}
+                <ColorPlate
+                  tone={toneCycle[index % toneCycle.length]}
+                  caption={hotel.place}
+                  className="h-36"
+                />
+                <div className="p-4">
+                  <h3 className="font-bold text-ink group-hover:text-blue">
+                    {hotel.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-mute">{hotel.region}</p>
+                  <p className="mt-2 text-sm text-mute line-clamp-3">
+                    {hotel.blurb}
+                  </p>
+                </div>
               </Link>
-            </h2>
-            <p className="hidden sm:block col-span-3 px-3 py-4 text-sm uppercase tracking-wide text-mute">
-              {hotel.place}
-            </p>
-            <p className="col-span-6 sm:col-span-3 px-3 py-4 text-sm text-mute">
-              {hotel.blurb}
-            </p>
-          </article>
-        ))}
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
