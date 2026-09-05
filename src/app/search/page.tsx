@@ -1,4 +1,6 @@
 import { DateSearch } from "@/ui/DateSearch";
+import { EmptyState } from "@/ui/EmptyState";
+import { ErrorState } from "@/ui/ErrorState";
 import { LiveResults } from "@/ui/LiveResults";
 import { formatStayRange } from "@/domain";
 import { queryFromParams, runSearch, searchErrorMessage } from "@/data/search";
@@ -36,7 +38,15 @@ export default async function SearchPage({ searchParams }: Props) {
       />
 
       {error ? (
-        <p className="mt-10 text-oxblood text-lg">{error}</p>
+        <ErrorState title="Those dates will not set." body={error} />
+      ) : null}
+
+      {!query && !error ? (
+        <EmptyState
+          kicker="Unset"
+          title="No nights on the page yet."
+          body="Choose arrival, departure, and how many people need a bed. Leave place blank to look at every house in the issue."
+        />
       ) : null}
 
       {query && !error ? (

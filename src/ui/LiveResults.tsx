@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { searchRooms, type SearchQuery, type RoomAvailability } from "@/domain";
 import { loadCatalog } from "@/data";
 import { useLocalBookings } from "@/data/booking-store";
+import { EmptyState } from "@/ui/EmptyState";
 import { RoomCard } from "@/ui/RoomCard";
 
 export function LiveResults({ query }: { query: SearchQuery }) {
@@ -21,9 +22,13 @@ export function LiveResults({ query }: { query: SearchQuery }) {
 
   if (results.length === 0) {
     return (
-      <p className="mt-10 text-lg text-ink-soft">
-        Nothing left for those nights. Try a Tuesday, or a smaller party.
-      </p>
+      <EmptyState
+        kicker="Sold through"
+        title="Every key is already out."
+        body="These nights are spoken for, or the rooms sleep fewer people than you asked. Try a midweek arrival, or drop a guest."
+        href="/"
+        action="Read the houses again"
+      />
     );
   }
 
