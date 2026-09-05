@@ -2,31 +2,34 @@ import Link from "next/link";
 
 export function Masthead() {
   return (
-    <header className="relative z-10 px-5 pt-6 pb-3 sm:px-10">
-      <div className="flex items-end justify-between gap-4 text-[11px] uppercase tracking-[0.28em] text-folio font-[family-name:var(--font-kicker)]">
-        <span>Vol. IV · No. 09</span>
-        <span className="hidden sm:inline">Printed for travellers who still pack a book</span>
-        <span>$12 · Shore Issue</span>
-      </div>
-      <div className="masthead-rule mt-3 mb-2" />
-      <div className="flex flex-col items-center text-center">
-        <p className="font-[family-name:var(--font-kicker)] text-xs tracking-[0.42em] uppercase text-oxblood">
-          Independent rooms · four houses
+    <header className="relative z-10 bg-navy text-seat">
+      <div className="tt-stripe" />
+      <div className="px-5 sm:px-8 pt-4 pb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-[10px] tracking-[0.42em] uppercase text-twa">
+            Effective timetable · four houses · eight rooms
+          </p>
+          <Link
+            href="/"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,5vw,2.6rem)] leading-none no-underline text-twa mt-1 inline-block"
+          >
+            HOTEL BOOKING
+          </Link>
+        </div>
+        <p className="text-[11px] tracking-[0.18em] uppercase text-seat/70 max-w-xs text-right">
+          OAG-style nights · fares in rows · mock seats only
         </p>
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-display)] text-[clamp(3.2rem,12vw,8.2rem)] leading-[0.82] tracking-[-0.03em] no-underline mt-1"
-        >
-          Hotel Booking
+      </div>
+      <nav className="px-5 sm:px-8 pb-3 flex flex-wrap gap-x-6 gap-y-2 text-[11px] tracking-[0.28em] uppercase text-seat">
+        <Link href="/" className="hover:text-twa">
+          Routes
         </Link>
-        <p className="mt-2 max-w-xl text-[0.95rem] italic text-ink-soft">
-          Dates first. Then a room that still has a window worth sitting in.
-        </p>
-      </div>
-      <nav className="double-rule mt-5 pt-3 flex flex-wrap justify-center gap-x-8 gap-y-2 font-[family-name:var(--font-kicker)] text-[12px] tracking-[0.32em] uppercase">
-        <Link href="/">The issue</Link>
-        <Link href="/search">Search nights</Link>
-        <Link href="/stays">Held stays</Link>
+        <Link href="/search" className="hover:text-twa">
+          Fare table
+        </Link>
+        <Link href="/stays" className="hover:text-twa">
+          Held PNR
+        </Link>
       </nav>
     </header>
   );
