@@ -1,8 +1,10 @@
 # Hotel Booking
 
-A travel-magazine booking slice: four houses, eight rooms, dates that matter. Inventory is mock, but it runs out. Holds live in this browser only.
+Four houses, eight rooms, dates that matter. Inventory is mock, but it runs out. Holds live in this browser only.
 
-![Opening spread](docs/shore-issue.png)
+Restyle note: the UI is a **1970s airline timetable** (TWA orange `#E35205` + navy `#001F3F`, Bungee + Cabin). Search is a fare grid; rooms are fare rows. A small PAX COPY stub is an accent, not the page.
+
+![Route list](docs/timetable-routes.png)
 
 ## Run
 
@@ -11,23 +13,23 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You should see a cream masthead (**Hotel Booking**, Shore Issue), an opening line about Portloe, and four house notes.
+Open [http://localhost:3000](http://localhost:3000). You should see a navy masthead (**HOTEL BOOKING**), a route table of four houses, and an orange **OPEN FARE TABLE** control.
 
 Then:
 
-1. **Search nights** — set arrive / depart / headcount.
-2. Open a room plate and **hold these nights**.
-3. Confirm in the ledger. **Held stays** lists what you claimed; releasing a hold puts the key back.
+1. **Fare table** — set depart / return / pax.
+2. Open a fare row and **hold** those nights.
+3. Confirm. **Held PNR** lists what you claimed; releasing a hold puts the seat back.
 
 No accounts, no payments. Seed stock is in `src/data`. Stay rules are in `src/domain`.
 
-![Date line with room plates](docs/date-line.png)
+![Fare table with room rows](docs/timetable-fares.png)
 
 ## Layout
 
 - `src/domain` — stay dates, pricing, remaining keys
 - `src/data` — hotels, rooms, scarce nights, local ledger
-- `src/ui` — masthead, date line, room plates
+- `src/ui` — masthead, timetable search, fare rows
 
 ## License
 
