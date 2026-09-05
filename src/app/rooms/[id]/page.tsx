@@ -48,70 +48,67 @@ export default async function RoomPage({ params, searchParams }: Props) {
   const bookHref = `/book/${room.id}?checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${guests}`;
 
   return (
-    <div className="px-5 sm:px-8 py-10">
-      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
-        Fare detail · {hotel.region}
+    <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8">
+      <p className="text-sm text-mute">
+        {hotel.region} · {hotel.place}
       </p>
-      <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.8rem,5vw,3.2rem)] leading-none mt-2 text-navy">
+      <h1 className="text-[clamp(1.6rem,4vw,2.25rem)] font-extrabold mt-1">
         {room.name}
       </h1>
-      <p className="mt-2 text-mute uppercase tracking-wide text-sm">
-        {hotel.name} · {hotel.place}
+      <p className="mt-1 text-mute">
+        {hotel.name} · sleeps {room.sleeps}
       </p>
 
-      <div className="mt-8 grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 border-2 border-navy bg-seat p-5">
+      <div className="mt-6 grid lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 rounded-lg bg-card ring-1 ring-line overflow-hidden">
           <ColorPlate
             tone={toneByKind[room.kind]}
             caption={`${hotel.place} · ${room.view}`}
-            className="h-10 mb-5"
+            className="h-56 sm:h-72"
           />
-          <p className="leading-7">{hotel.blurb}</p>
-          <p className="mt-4 leading-7 text-mute">{room.notes}</p>
+          <div className="p-5">
+            <p className="leading-7">{hotel.blurb}</p>
+            <p className="mt-4 leading-7 text-mute">{room.notes}</p>
+          </div>
         </div>
-        <aside className="lg:col-span-5 border-2 border-navy">
-          <dl className="divide-y divide-navy-line">
-            <div className="grid grid-cols-2 px-4 py-3">
-              <dt className="text-[10px] tracking-[0.22em] uppercase text-mute">Sleeps</dt>
-              <dd className="font-[family-name:var(--font-display)] text-twa text-right">
-                {room.sleeps}
-              </dd>
+        <aside className="lg:col-span-4 h-fit rounded-lg bg-card ring-1 ring-line shadow-sm p-5">
+          <p className="text-xs text-mute">Nightly from</p>
+          <p className="text-2xl font-extrabold">{formatMoney(room.nightlyRate)}</p>
+          <dl className="mt-4 space-y-2 text-sm">
+            <div className="flex justify-between">
+              <dt className="text-mute">Size</dt>
+              <dd>{room.squareMeters} m²</dd>
             </div>
-            <div className="grid grid-cols-2 px-4 py-3">
-              <dt className="text-[10px] tracking-[0.22em] uppercase text-mute">Floor</dt>
-              <dd className="font-[family-name:var(--font-display)] text-twa text-right">
-                {room.squareMeters} m²
-              </dd>
+            <div className="flex justify-between">
+              <dt className="text-mute">Sleeps</dt>
+              <dd>{room.sleeps}</dd>
             </div>
-            <div className="grid grid-cols-2 px-4 py-3">
-              <dt className="text-[10px] tracking-[0.22em] uppercase text-mute">Nightly</dt>
-              <dd className="font-[family-name:var(--font-display)] text-twa text-right">
-                {formatMoney(room.nightlyRate)}
-              </dd>
+            <div className="flex justify-between">
+              <dt className="text-mute">Rooms left</dt>
+              <dd>{remaining}</dd>
             </div>
-            <div className="grid grid-cols-2 px-4 py-3">
-              <dt className="text-[10px] tracking-[0.22em] uppercase text-mute">Open seats</dt>
-              <dd className="font-[family-name:var(--font-display)] text-twa text-right">
-                {remaining}
-              </dd>
+            <div className="flex justify-between border-t border-line pt-2 font-semibold">
+              <dt>Stay total</dt>
+              <dd>{formatMoney(total)}</dd>
             </div>
           </dl>
           {stillFits ? (
             <Link
               href={bookHref}
-              className="flex items-center justify-center h-12 bg-twa text-navy font-[family-name:var(--font-display)] text-sm no-underline hover:bg-navy hover:text-twa"
+              className="mt-4 flex items-center justify-center h-12 rounded-md bg-blue-action text-white font-bold no-underline hover:bg-blue-hover"
             >
-              HOLD · {formatMoney(total)}
+              Reserve
             </Link>
           ) : (
-            <p className="px-4 py-4 text-twa-deep">
-              Closed for that stay. Shift the grid below.
+            <p className="mt-4 text-sm text-mute">
+              Not available for this stay. Change dates below.
             </p>
           )}
         </aside>
       </div>
 
-      <div className="mt-12">
+      <div className="mt-10">
+        <h2 className="text-lg font-bold mb-3">Change dates</h2>
         <DateSearch
           checkIn={stay.checkIn}
           checkOut={stay.checkOut}

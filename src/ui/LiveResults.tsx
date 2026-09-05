@@ -23,24 +23,17 @@ export function LiveResults({ query }: { query: SearchQuery }) {
   if (results.length === 0) {
     return (
       <EmptyState
-        kicker="Waitlisted"
-        title="No open seats on these nights."
-        body="Every room is held, or sleeps fewer than you asked. Shift to a midweek pair, or drop a passenger."
+        kicker="No availability"
+        title="No rooms match those dates."
+        body="Every room is booked, or sleeps fewer guests than you asked. Try different nights or a smaller party."
         href="/"
-        action="Back to the route list"
+        action="Back to stays"
       />
     );
   }
 
   return (
-    <div className="mt-2 border-2 border-navy">
-      <div className="hidden sm:grid grid-cols-12 bg-navy text-seat text-[10px] tracking-[0.24em] uppercase">
-        <span className="col-span-1 px-3 py-2">Flt</span>
-        <span className="col-span-4 px-3 py-2">Room / station</span>
-        <span className="col-span-2 px-3 py-2">Class</span>
-        <span className="hidden md:block col-span-2 px-3 py-2">Open</span>
-        <span className="col-span-3 px-3 py-2 text-right">Fare</span>
-      </div>
+    <div className="mt-4 flex flex-col gap-3">
       {results.map((item) => (
         <RoomCard
           key={item.room.id}

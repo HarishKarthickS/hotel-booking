@@ -11,59 +11,54 @@ export default function StaysPage() {
 
   if (!ready) {
     return (
-      <div className="px-5 sm:px-8 py-16">
-        <p className="text-mute">Checking held PNRs…</p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16">
+        <p className="text-mute">Loading bookings…</p>
       </div>
     );
   }
 
   if (live.length === 0) {
     return (
-      <div className="px-5 sm:px-8 py-10">
-        <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
-          Held PNR
-        </p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10">
+        <h1 className="text-2xl font-extrabold mb-2">Your bookings</h1>
         <EmptyState
-          kicker="Open"
-          title="No holds on the strip."
-          body="Price a room from the fare table. This browser keeps the PNR; nobody else can see it."
+          kicker="None yet"
+          title="You have no saved stays."
+          body="Search a room and confirm a hold. Bookings stay in this browser only."
           href="/search"
-          action="Open the fare table"
+          action="Search stays"
         />
       </div>
     );
   }
 
   return (
-    <div className="px-5 sm:px-8 py-10">
-      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">Held PNR</p>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl leading-none mt-2 mb-6 text-navy">
-        Nights already on the strip.
-      </h1>
-      <ul className="border-2 border-navy">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10">
+      <h1 className="text-2xl font-extrabold mb-6">Your bookings</h1>
+      <ul className="flex flex-col gap-3">
         {live.map((booking) => {
           const room = roomById(booking.roomId);
           const hotel = room ? hotelById(room.hotelId) : undefined;
           return (
             <li
               key={booking.id}
-              className="border-t first:border-t-0 border-navy-line px-4 py-4 flex flex-wrap justify-between gap-4 bg-sheet even:bg-seat"
+              className="rounded-lg bg-card px-4 py-4 flex flex-wrap justify-between gap-4 ring-1 ring-line shadow-sm"
             >
               <div>
-                <p className="text-[11px] tracking-[0.2em] uppercase text-mute">
+                <p className="text-sm text-mute">
                   {hotel?.place} · {booking.guest.given} {booking.guest.family}
                 </p>
-                <p className="font-semibold text-lg">{room?.name}</p>
-                <p className="text-mute">
+                <p className="font-bold text-lg">{room?.name}</p>
+                <p className="text-mute text-sm">
                   {formatStayRange(booking.stay)} · {formatMoney(booking.total)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => cancel(booking.id)}
-                className="self-end text-[11px] tracking-[0.2em] uppercase text-twa"
+                className="self-end text-sm font-bold text-blue-action hover:underline"
               >
-                Release hold
+                Cancel booking
               </button>
             </li>
           );
