@@ -2,9 +2,9 @@
 
 Four houses, eight rooms, dates that matter. Inventory is mock, but it runs out. Holds live in this browser only.
 
-Restyle note: the UI is a **1970s airline timetable** (TWA orange `#E35205` + navy `#001F3F`, Bungee + Cabin). Search is a fare grid; rooms are fare rows. A small PAX COPY stub is an accent, not the page.
+Restyle note: the UI follows a **Booking.com-style stay search** (blue header `#003B95`, white cards, Plus Jakarta Sans). Destination, check-in, check-out, and guests sit in one search bar; rooms are priced cards, not a fare table.
 
-![Route list](docs/timetable-routes.png)
+![Home search and places](docs/stays-home.png)
 
 ## Run
 
@@ -13,23 +13,23 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You should see a navy masthead (**HOTEL BOOKING**), a route table of four houses, and an orange **OPEN FARE TABLE** control.
+Open [http://localhost:3000](http://localhost:3000). You should see a blue header (**Hotel Booking**), a date/guest search bar, and white cards for the four houses.
 
 Then:
 
-1. **Fare table** — set depart / return / pax.
-2. Open a fare row and **hold** those nights.
-3. Confirm. **Held PNR** lists what you claimed; releasing a hold puts the seat back.
+1. **Search** — set destination, check-in, check-out, and guests.
+2. Open a result card and **Reserve**.
+3. Confirm. **Bookings** lists what you claimed; cancel puts the room back.
 
 No accounts, no payments. Seed stock is in `src/data`. Stay rules are in `src/domain`.
 
-![Fare table with room rows](docs/timetable-fares.png)
+![Search results with prices](docs/stays-results.png)
 
 ## Layout
 
 - `src/domain` — stay dates, pricing, remaining keys
 - `src/data` — hotels, rooms, scarce nights, local ledger
-- `src/ui` — masthead, timetable search, fare rows
+- `src/ui` — header, search bar, result cards
 
 ## License
 
