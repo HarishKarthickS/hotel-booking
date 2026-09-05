@@ -23,12 +23,12 @@ export default async function SearchPage({ searchParams }: Props) {
   }
 
   return (
-    <div className="px-5 sm:px-10 py-10">
-      <p className="font-[family-name:var(--font-kicker)] text-xs tracking-[0.35em] uppercase text-oxblood">
-        Date line
+    <div className="px-5 sm:px-8 py-10">
+      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
+        Fare table
       </p>
-      <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.2rem,5vw,4rem)] leading-none mt-2 mb-8">
-        Pick nights the way you pick a train.
+      <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,4vw,2.6rem)] leading-none mt-2 mb-6 text-navy">
+        Look up nights like a 1970s fare grid.
       </h1>
       <DateSearch
         checkIn={first(params.checkIn)}
@@ -38,21 +38,21 @@ export default async function SearchPage({ searchParams }: Props) {
       />
 
       {error ? (
-        <ErrorState title="Those dates will not set." body={error} />
+        <ErrorState title="Those dates will not list." body={error} />
       ) : null}
 
       {!query && !error ? (
         <EmptyState
-          kicker="Unset"
-          title="No nights on the page yet."
-          body="Choose arrival, departure, and how many people need a bed. Leave place blank to look at every house in the issue."
+          kicker="Blank strip"
+          title="No itinerary in the grid yet."
+          body="Set depart, return, and how many passengers need a bed. Leave city blank to scan every station."
         />
       ) : null}
 
       {query && !error ? (
-        <section className="mt-12">
-          <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-            {formatStayRange(query.stay)} · {query.guests} sleeping
+        <section className="mt-10">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-mute mb-3">
+            {formatStayRange(query.stay)} · {query.guests} pax
           </p>
           <LiveResults query={query} />
         </section>

@@ -71,29 +71,29 @@ export function BookingForm({
   }
 
   const field =
-    "w-full bg-transparent border-0 border-b border-ink/40 px-0 py-2 text-lg focus:outline-none focus:border-oxblood";
+    "w-full bg-seat border border-navy px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-twa";
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6 max-w-xl">
-      <p className="text-lg text-ink-soft">
-        {formatStayRange(stay)} · {formatMoney(total)} · no card, just a name in
-        the ledger.
+    <form onSubmit={onSubmit} className="flex flex-col gap-5 max-w-xl">
+      <p className="text-mute">
+        {formatStayRange(stay)} · {formatMoney(total)} · name only, no fare
+        ticket charged.
       </p>
       <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
+        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
           Given name
         </span>
         <input className={field} value={given} onChange={(e) => setGiven(e.target.value)} required />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
+        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
           Family name
         </span>
         <input className={field} value={family} onChange={(e) => setFamily(e.target.value)} required />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Post
+        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
+          Contact
         </span>
         <input
           type="email"
@@ -104,8 +104,8 @@ export function BookingForm({
         />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Sleeping
+        <span className="text-[10px] tracking-[0.28em] uppercase text-twa">
+          Pax
         </span>
         <input
           type="number"
@@ -117,12 +117,12 @@ export function BookingForm({
           required
         />
       </label>
-      {error ? <p className="text-oxblood">{error}</p> : null}
+      {error ? <p className="text-twa-deep">{error}</p> : null}
       <button
         type="submit"
-        className="h-12 border border-ink bg-ink text-paper font-[family-name:var(--font-kicker)] text-xs tracking-[0.28em] uppercase hover:bg-oxblood hover:border-oxblood"
+        className="h-12 bg-twa text-navy font-[family-name:var(--font-display)] tracking-wide hover:bg-navy hover:text-twa"
       >
-        Confirm the hold
+        CONFIRM HOLD
       </button>
     </form>
   );

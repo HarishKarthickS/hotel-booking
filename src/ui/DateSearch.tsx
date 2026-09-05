@@ -31,73 +31,73 @@ export function DateSearch({ checkIn, checkOut, guests, place }: Props) {
   }
 
   const field =
-    "w-full bg-transparent border-0 border-b border-ink/40 px-0 py-2 font-[family-name:var(--font-body)] text-lg focus:outline-none focus:border-oxblood";
+    "w-full bg-seat text-navy border-0 px-3 py-2 font-[family-name:var(--font-body)] text-base focus:outline-none focus:ring-2 focus:ring-twa";
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 items-end"
-    >
-      <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Arrive
-        </span>
-        <input
-          type="date"
-          name="checkIn"
-          required
-          value={from}
-          onChange={(e) => setFrom(e.target.value)}
-          className={field}
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Depart
-        </span>
-        <input
-          type="date"
-          name="checkOut"
-          required
-          value={to}
-          onChange={(e) => setTo(e.target.value)}
-          className={field}
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Sleeping
-        </span>
-        <input
-          type="number"
-          min={1}
-          max={6}
-          name="guests"
-          required
-          value={headcount}
-          onChange={(e) => setHeadcount(e.target.value)}
-          className={field}
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-          Place (optional)
-        </span>
-        <input
-          type="text"
-          name="place"
-          placeholder="Cornwall, Ostuni…"
-          value={where}
-          onChange={(e) => setWhere(e.target.value)}
-          className={field}
-        />
-      </label>
-      <button
-        type="submit"
-        className="h-11 border border-ink bg-ink text-paper font-[family-name:var(--font-kicker)] text-xs tracking-[0.28em] uppercase hover:bg-oxblood hover:border-oxblood transition-colors"
-      >
-        Set the dates
-      </button>
+    <form onSubmit={onSubmit} className="overflow-x-auto">
+      <div className="min-w-[44rem] border-2 border-navy bg-navy text-seat">
+        <div className="grid grid-cols-5 text-[10px] tracking-[0.28em] uppercase bg-twa text-navy font-semibold">
+          <span className="px-3 py-2 border-r border-navy">Depart</span>
+          <span className="px-3 py-2 border-r border-navy">Return</span>
+          <span className="px-3 py-2 border-r border-navy">Pax</span>
+          <span className="px-3 py-2 border-r border-navy">City</span>
+          <span className="px-3 py-2">Look up</span>
+        </div>
+        <div className="grid grid-cols-5 bg-sheet">
+          <label className="border-r border-navy px-1 py-1">
+            <span className="sr-only">Depart</span>
+            <input
+              type="date"
+              name="checkIn"
+              required
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              className={field}
+            />
+          </label>
+          <label className="border-r border-navy px-1 py-1">
+            <span className="sr-only">Return</span>
+            <input
+              type="date"
+              name="checkOut"
+              required
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              className={field}
+            />
+          </label>
+          <label className="border-r border-navy px-1 py-1">
+            <span className="sr-only">Passengers</span>
+            <input
+              type="number"
+              min={1}
+              max={6}
+              name="guests"
+              required
+              value={headcount}
+              onChange={(e) => setHeadcount(e.target.value)}
+              className={field}
+            />
+          </label>
+          <label className="border-r border-navy px-1 py-1">
+            <span className="sr-only">City</span>
+            <input
+              type="text"
+              name="place"
+              placeholder="Cornwall…"
+              value={where}
+              onChange={(e) => setWhere(e.target.value)}
+              className={field}
+            />
+          </label>
+          <button
+            type="submit"
+            className="h-full min-h-11 bg-navy text-twa font-[family-name:var(--font-display)] text-sm tracking-wide hover:bg-twa hover:text-navy"
+          >
+            LIST
+          </button>
+        </div>
+      </div>
     </form>
   );
 }

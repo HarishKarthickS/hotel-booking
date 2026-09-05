@@ -1,14 +1,13 @@
 import Link from "next/link";
 import type { RoomAvailability, StayDates } from "@/domain";
 import { formatMoney } from "@/domain";
-import { ColorPlate } from "./ColorPlate";
 
-const toneByKind = {
-  attic: "lagoon",
-  garden: "grove",
-  harbor: "harbor",
-  cliff: "river",
-  courtyard: "grove",
+const codeByKind = {
+  attic: "ATT",
+  garden: "GDN",
+  harbor: "HBR",
+  cliff: "CLF",
+  courtyard: "CTY",
 } as const;
 
 export function RoomCard({
@@ -23,43 +22,34 @@ export function RoomCard({
   const href = `/rooms/${item.room.id}?checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${guests}`;
 
   return (
-    <article className="grid md:grid-cols-12 gap-0 border-b border-ink py-8">
-      <div className="md:col-span-5">
-        <ColorPlate
-          tone={toneByKind[item.room.kind]}
-          caption={`${item.hotel.place} · ${item.room.view}`}
-          className="h-56 md:h-full min-h-56"
-        />
+    <article className="fare-row grid grid-cols-12 gap-0 items-center text-navy even:bg-seat bg-sheet hover:bg-twa/10">
+      <div className="col-span-2 sm:col-span-1 px-3 py-3 font-[family-name:var(--font-display)] text-twa text-sm">
+        {codeByKind[item.room.kind]}
       </div>
-      <div className="md:col-span-7 md:pl-8 pt-5 md:pt-0 flex flex-col justify-between">
-        <div>
-          <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-            {item.hotel.name} · sleeps {item.room.sleeps} · {item.room.squareMeters} m²
-          </p>
-          <h2 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl leading-none mt-2">
-            <Link href={href} className="no-underline hover:text-oxblood">
-              {item.room.name}
-            </Link>
-          </h2>
-          <p className="mt-4 max-w-lg text-lg leading-7 text-ink-soft">
-            {item.room.notes} Looks onto {item.room.view}.
-          </p>
-        </div>
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-          <p className="text-sm text-ink-soft">
-            {item.remaining === 1
-              ? "Last key for these nights."
-              : `${item.remaining} keys still on the hook.`}
-          </p>
-          <div className="text-right">
-            <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.24em] uppercase text-folio">
-              {item.nights} nights
-            </p>
-            <p className="font-[family-name:var(--font-display)] text-3xl leading-none">
-              {formatMoney(item.total)}
-            </p>
-          </div>
-        </div>
+      <div className="col-span-10 sm:col-span-4 px-3 py-3">
+        <Link href={href} className="no-underline font-semibold hover:text-twa">
+          {item.room.name}
+        </Link>
+        <p className="text-[11px] uppercase tracking-wider text-mute">
+          {item.hotel.name} · {item.hotel.place}
+        </p>
+      </div>
+      <p className="hidden sm:block col-span-2 px-3 py-3 text-sm uppercase tracking-wide">
+        sleeps {item.room.sleeps}
+      </p>
+      <p className="hidden md:block col-span-2 px-3 py-3 text-sm">
+        {item.remaining === 1 ? "1 seat" : `${item.remaining} seats`}
+      </p>
+      <div className="col-span-12 sm:col-span-3 md:col-span-3 px-3 py-3 flex items-center justify-between sm:justify-end gap-3">
+        <span className="font-[family-name:var(--font-display)] text-lg text-twa">
+          {formatMoney(item.total)}
+        </span>
+        <Link
+          href={href}
+          className="text-[10px] tracking-[0.2em] uppercase no-underline border border-navy px-2 py-1 hover:bg-navy hover:text-seat"
+        >
+          Hold
+        </Link>
       </div>
     </article>
   );
