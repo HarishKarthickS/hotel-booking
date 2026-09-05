@@ -1,5 +1,5 @@
 import { DateSearch } from "@/ui/DateSearch";
-import { RoomCard } from "@/ui/RoomCard";
+import { LiveResults } from "@/ui/LiveResults";
 import { formatStayRange } from "@/domain";
 import { queryFromParams, runSearch, searchErrorMessage } from "@/data/search";
 
@@ -12,13 +12,11 @@ export default async function SearchPage({ searchParams }: Props) {
   const query = queryFromParams(params);
 
   let error: string | null = null;
-  let results = query ? [] : null;
   if (query) {
     try {
-      results = runSearch(query);
+      runSearch(query);
     } catch (caught) {
       error = searchErrorMessage(caught);
-      results = [];
     }
   }
 
@@ -41,22 +39,12 @@ export default async function SearchPage({ searchParams }: Props) {
         <p className="mt-10 text-oxblood text-lg">{error}</p>
       ) : null}
 
-      {query && results && !error ? (
+      {query && !error ? (
         <section className="mt-12">
           <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.28em] uppercase text-folio">
-            {formatStayRange(query.stay)} · {query.guests} sleeping ·{" "}
-            {results.length} rooms left
+            {formatStayRange(query.stay)} · {query.guests} sleeping
           </p>
-          <div className="mt-2">
-            {results.map((item) => (
-              <RoomCard
-                key={item.room.id}
-                item={item}
-                stay={query.stay}
-                guests={query.guests}
-              />
-            ))}
-          </div>
+          <LiveResults query={query} />
         </section>
       ) : null}
     </div>
