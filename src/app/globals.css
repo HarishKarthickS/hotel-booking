@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #001f3f;
-  --navy-mid: #0a3358;
-  --navy-line: #1b4d78;
-  --twa: #e35205;
-  --twa-deep: #c44504;
-  --sheet: #e6eef5;
-  --seat: #f4f8fb;
-  --mute: #5d7388;
+  --blue: #003b95;
+  --blue-deep: #00224f;
+  --blue-action: #006ce4;
+  --blue-hover: #0059bc;
+  --canvas: #f5f7fa;
+  --card: #ffffff;
+  --ink: #1a1a1a;
+  --mute: #6b7280;
+  --line: #e7e9ee;
+  --ok: #008234;
 }
 
 @theme inline {
-  --color-navy: var(--navy);
-  --color-navy-mid: var(--navy-mid);
-  --color-navy-line: var(--navy-line);
-  --color-twa: var(--twa);
-  --color-twa-deep: var(--twa-deep);
-  --color-sheet: var(--sheet);
-  --color-seat: var(--seat);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-action: var(--blue-action);
+  --color-blue-hover: var(--blue-hover);
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
   --color-mute: var(--mute);
-  --font-display: var(--font-bungee);
-  --font-body: var(--font-cabin);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-jakarta);
 }
 
 * {
@@ -29,15 +32,15 @@
 }
 
 html {
-  background: var(--navy);
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
   min-height: 100%;
-  background-color: var(--navy);
-  color: var(--seat);
-  font-family: var(--font-body), "Trebuchet MS", sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
 }
 
 a {
@@ -47,59 +50,8 @@ a {
 }
 
 ::selection {
-  background: var(--twa);
-  color: var(--navy);
-}
-
-.tt-stripe {
-  height: 8px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--twa) 0 28px,
-    var(--navy) 28px 40px
-  );
-}
-
-.tt-grid {
-  display: grid;
-  border: 2px solid var(--navy);
-}
-
-.tt-cell {
-  border-right: 1px solid var(--navy-line);
-  border-bottom: 1px solid var(--navy-line);
-}
-
-.fare-row {
-  display: grid;
-  align-items: stretch;
-}
-
-.fare-row + .fare-row {
-  border-top: 1px solid var(--navy-line);
-}
-
-.stub {
-  position: relative;
-  background: var(--twa);
-  color: var(--navy);
-  clip-path: polygon(
-    8px 0,
-    100% 0,
-    100% 100%,
-    8px 100%,
-    8px 0,
-    0 6px,
-    8px 12px,
-    0 18px,
-    8px 24px,
-    0 30px,
-    8px 36px,
-    0 42px,
-    8px 48px,
-    0 54px,
-    8px 60px
-  );
+  background: var(--blue-action);
+  color: #fff;
 }
 
 @keyframes lift {
@@ -114,5 +66,5 @@ a {
 }
 
 .lift {
-  animation: lift 0.45s ease both;
+  animation: lift 0.4s ease both;
 }

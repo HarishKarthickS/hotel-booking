@@ -1,37 +1,27 @@
 import type { Metadata } from "next";
-import { Bungee, Cabin } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Folio } from "@/ui/Folio";
 import { Masthead } from "@/ui/Masthead";
 import "./globals.css";
 
-const bungee = Bungee({
-  variable: "--font-bungee",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-const cabin = Cabin({
-  variable: "--font-cabin",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Hotel Booking — TWA-style timetable",
+  title: "Hotel Booking",
   description:
-    "Four houses, eight rooms: look up nights like an airline fare table.",
+    "Search stays by dates and guests, compare room prices, and confirm a hold.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${bungee.variable} ${cabin.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${jakarta.variable} h-full`}>
+      <body className="min-h-full flex flex-col font-sans">
         <Masthead />
-        <main className="flex-1 bg-sheet text-navy">{children}</main>
+        <main className="flex-1 bg-canvas text-ink">{children}</main>
         <Folio />
       </body>
     </html>
