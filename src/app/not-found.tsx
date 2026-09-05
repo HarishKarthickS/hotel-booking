@@ -2,22 +2,22 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="px-5 sm:px-10 py-20 max-w-2xl">
-      <p className="font-[family-name:var(--font-kicker)] text-xs tracking-[0.35em] uppercase text-oxblood">
-        Page 404
+    <div className="px-5 sm:px-8 py-20 max-w-2xl">
+      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
+        Code 404
       </p>
-      <h1 className="font-[family-name:var(--font-display)] text-6xl leading-none mt-3">
-        This folio was never bound.
+      <h1 className="font-[family-name:var(--font-display)] text-4xl leading-none mt-3 text-navy">
+        Station not in this edition.
       </h1>
-      <p className="mt-5 text-lg text-ink-soft">
-        The house or room you asked for is not in this issue. Four houses,
-        eight rooms — that is the whole print run.
+      <p className="mt-5 text-mute leading-7">
+        The house or room you asked for is not on the route list. Four houses,
+        eight rooms — that is the whole timetable.
       </p>
       <Link
         href="/"
-        className="inline-block mt-8 font-[family-name:var(--font-kicker)] text-xs tracking-[0.28em] uppercase"
+        className="inline-block mt-8 text-[11px] tracking-[0.24em] uppercase text-twa"
       >
-        Return to the opening spread
+        Return to the route list
       </Link>
     </div>
   );

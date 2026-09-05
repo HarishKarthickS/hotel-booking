@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { formatMoney, formatStayRange } from "@/domain";
 import { hotelById, roomById } from "@/data";
 import { useLocalBookings } from "@/data/booking-store";
@@ -12,63 +11,59 @@ export default function StaysPage() {
 
   if (!ready) {
     return (
-      <div className="px-5 sm:px-10 py-16">
-        <p className="italic text-ink-soft">Checking the ledger…</p>
+      <div className="px-5 sm:px-8 py-16">
+        <p className="text-mute">Checking held PNRs…</p>
       </div>
     );
   }
 
   if (live.length === 0) {
     return (
-      <div className="px-5 sm:px-10 py-10">
-        <p className="font-[family-name:var(--font-kicker)] text-xs tracking-[0.35em] uppercase text-oxblood">
-          Ledger
+      <div className="px-5 sm:px-8 py-10">
+        <p className="text-[10px] tracking-[0.35em] uppercase text-twa">
+          Held PNR
         </p>
         <EmptyState
-          kicker="Unset"
-          title="The ledger is still empty."
-          body="Hold a room from the date line. This browser keeps the slips; nobody else can see them."
+          kicker="Open"
+          title="No holds on the strip."
+          body="Price a room from the fare table. This browser keeps the PNR; nobody else can see it."
           href="/search"
-          action="Set some dates"
+          action="Open the fare table"
         />
       </div>
     );
   }
 
   return (
-    <div className="px-5 sm:px-10 py-10">
-      <p className="font-[family-name:var(--font-kicker)] text-xs tracking-[0.35em] uppercase text-oxblood">
-        Ledger
-      </p>
-      <h1 className="font-[family-name:var(--font-display)] text-5xl leading-none mt-2 mb-8">
-        Nights you have already claimed.
+    <div className="px-5 sm:px-8 py-10">
+      <p className="text-[10px] tracking-[0.35em] uppercase text-twa">Held PNR</p>
+      <h1 className="font-[family-name:var(--font-display)] text-3xl leading-none mt-2 mb-6 text-navy">
+        Nights already on the strip.
       </h1>
-      <ul>
+      <ul className="border-2 border-navy">
         {live.map((booking) => {
           const room = roomById(booking.roomId);
           const hotel = room ? hotelById(room.hotelId) : undefined;
           return (
             <li
               key={booking.id}
-              className="border-t border-ink py-6 flex flex-wrap justify-between gap-4"
+              className="border-t first:border-t-0 border-navy-line px-4 py-4 flex flex-wrap justify-between gap-4 bg-sheet even:bg-seat"
             >
               <div>
-                <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.24em] uppercase text-folio">
+                <p className="text-[11px] tracking-[0.2em] uppercase text-mute">
                   {hotel?.place} · {booking.guest.given} {booking.guest.family}
                 </p>
-                <p className="font-[family-name:var(--font-display)] text-3xl">
-                  {room?.name}
-                </p>
-                <p className="text-ink-soft">
+                <p className="font-semibold text-lg">{room?.name}</p>
+                <p className="text-mute">
                   {formatStayRange(booking.stay)} · {formatMoney(booking.total)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => cancel(booking.id)}
-                className="self-end font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.24em] uppercase text-oxblood"
+                className="self-end text-[11px] tracking-[0.2em] uppercase text-twa"
               >
-                Release the hold
+                Release hold
               </button>
             </li>
           );
