@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hotel Booking
 
-## Getting Started
+A travel-magazine booking slice: four houses, eight rooms, dates that matter. Inventory is mock, but it runs out. Holds live in this browser only.
 
-First, run the development server:
+![Opening spread](docs/shore-issue.png)
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You should see a cream masthead (**Hotel Booking**, Shore Issue), an opening line about Portloe, and four house notes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Search nights** — set arrive / depart / headcount.
+2. Open a room plate and **hold these nights**.
+3. Confirm in the ledger. **Held stays** lists what you claimed; releasing a hold puts the key back.
 
-## Learn More
+No accounts, no payments. Seed stock is in `src/data`. Stay rules are in `src/domain`.
 
-To learn more about Next.js, take a look at the following resources:
+![Date line with room plates](docs/date-line.png)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/domain` — stay dates, pricing, remaining keys
+- `src/data` — hotels, rooms, scarce nights, local ledger
+- `src/ui` — masthead, date line, room plates
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
