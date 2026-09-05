@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ColorPlate } from "@/ui/ColorPlate";
 import { hotels } from "@/data";
 
@@ -17,6 +18,12 @@ export default function IssuePage() {
             This is not a catalogue of infinity — if the Pilot Room is taken on a
             Friday, it is taken.
           </p>
+          <Link
+            href="/search"
+            className="inline-block mt-6 font-[family-name:var(--font-kicker)] text-xs tracking-[0.32em] uppercase no-underline border-b border-ink pb-1"
+          >
+            Turn the date line
+          </Link>
         </div>
         <div className="lg:col-span-5 rise" style={{ animationDelay: "120ms" }}>
           <ColorPlate
@@ -39,7 +46,12 @@ export default function IssuePage() {
             </p>
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-3xl leading-none mt-6">
-                {hotel.name}
+                <Link
+                  href={`/search?place=${encodeURIComponent(hotel.place)}`}
+                  className="no-underline hover:text-oxblood"
+                >
+                  {hotel.name}
+                </Link>
               </h2>
               <p className="mt-3 text-[0.95rem] leading-6 text-ink-soft">
                 {hotel.blurb}

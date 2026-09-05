@@ -1,6 +1,8 @@
 export { BookingForm } from "./BookingForm";
 export { ColorPlate } from "./ColorPlate";
 export { DateSearch } from "./DateSearch";
+export { EmptyState } from "./EmptyState";
+export { ErrorState } from "./ErrorState";
 export { Folio } from "./Folio";
 export { LiveResults } from "./LiveResults";
 export { Masthead } from "./Masthead";
