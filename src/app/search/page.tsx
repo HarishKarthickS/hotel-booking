@@ -1,8 +1,7 @@
 import { DateSearch } from "@/ui/DateSearch";
+import { RoomCard } from "@/ui/RoomCard";
 import { formatStayRange } from "@/domain";
 import { queryFromParams, runSearch, searchErrorMessage } from "@/data/search";
-import { formatMoney } from "@/domain";
-import Link from "next/link";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -48,29 +47,16 @@ export default async function SearchPage({ searchParams }: Props) {
             {formatStayRange(query.stay)} · {query.guests} sleeping ·{" "}
             {results.length} rooms left
           </p>
-          <ol className="mt-4 divide-y divide-rule">
+          <div className="mt-2">
             {results.map((item) => (
-              <li key={item.room.id} className="py-4 flex flex-wrap justify-between gap-3">
-                <div>
-                  <p className="font-[family-name:var(--font-kicker)] text-[11px] tracking-[0.24em] uppercase text-folio">
-                    {item.hotel.place}
-                  </p>
-                  <Link
-                    href={`/rooms/${item.room.id}?checkIn=${query.stay.checkIn}&checkOut=${query.stay.checkOut}&guests=${query.guests}`}
-                    className="font-[family-name:var(--font-display)] text-3xl"
-                  >
-                    {item.room.name}
-                  </Link>
-                  <p className="text-ink-soft">
-                    {item.hotel.name} · {item.nights} nights
-                  </p>
-                </div>
-                <p className="font-[family-name:var(--font-kicker)] text-xl tracking-wide">
-                  {formatMoney(item.total)}
-                </p>
-              </li>
+              <RoomCard
+                key={item.room.id}
+                item={item}
+                stay={query.stay}
+                guests={query.guests}
+              />
             ))}
-          </ol>
+          </div>
         </section>
       ) : null}
     </div>
