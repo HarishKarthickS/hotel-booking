@@ -1,34 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f1e4cf;
-  --paper-deep: #e6d4b8;
-  --ink: #1c1612;
-  --ink-soft: #4a4038;
-  --rule: #c4ae90;
-  --oxblood: #8a2c1c;
-  --rust: #c45a32;
-  --moss: #31463a;
-  --lagoon: #3d5c5a;
-  --gold: #b68a3a;
-  --folio: #7a6a55;
+  --navy: #001f3f;
+  --navy-mid: #0a3358;
+  --navy-line: #1b4d78;
+  --twa: #e35205;
+  --twa-deep: #c44504;
+  --sheet: #e6eef5;
+  --seat: #f4f8fb;
+  --mute: #5d7388;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-rule: var(--rule);
-  --color-oxblood: var(--oxblood);
-  --color-rust: var(--rust);
-  --color-moss: var(--moss);
-  --color-lagoon: var(--lagoon);
-  --color-gold: var(--gold);
-  --color-folio: var(--folio);
-  --font-display: var(--font-bodoni);
-  --font-body: var(--font-source-serif);
-  --font-kicker: var(--font-barlow);
+  --color-navy: var(--navy);
+  --color-navy-mid: var(--navy-mid);
+  --color-navy-line: var(--navy-line);
+  --color-twa: var(--twa);
+  --color-twa-deep: var(--twa-deep);
+  --color-sheet: var(--sheet);
+  --color-seat: var(--seat);
+  --color-mute: var(--mute);
+  --font-display: var(--font-bungee);
+  --font-body: var(--font-cabin);
 }
 
 * {
@@ -36,70 +29,88 @@
 }
 
 html {
-  background: var(--paper-deep);
+  background: var(--navy);
 }
 
 body {
   margin: 0;
   min-height: 100%;
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body), "Palatino Linotype", Palatino, serif;
-  letter-spacing: 0.01em;
-}
-
-body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  opacity: 0.12;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-color: var(--navy);
+  color: var(--seat);
+  font-family: var(--font-body), "Trebuchet MS", sans-serif;
 }
 
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.18em;
 }
 
 ::selection {
-  background: var(--oxblood);
-  color: var(--paper);
+  background: var(--twa);
+  color: var(--navy);
 }
 
-.masthead-rule {
-  height: 1px;
-  background: var(--ink);
-  opacity: 0.85;
-}
-
-.double-rule {
-  border-top: 3px double var(--ink);
-}
-
-.plate {
-  position: relative;
-  overflow: hidden;
-}
-
-.plate::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    rgba(28, 22, 18, 0.18) 100%
+.tt-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--twa) 0 28px,
+    var(--navy) 28px 40px
   );
 }
 
-@keyframes rise {
+.tt-grid {
+  display: grid;
+  border: 2px solid var(--navy);
+}
+
+.tt-cell {
+  border-right: 1px solid var(--navy-line);
+  border-bottom: 1px solid var(--navy-line);
+}
+
+.fare-row {
+  display: grid;
+  align-items: stretch;
+}
+
+.fare-row + .fare-row {
+  border-top: 1px solid var(--navy-line);
+}
+
+.stub {
+  position: relative;
+  background: var(--twa);
+  color: var(--navy);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% 100%,
+    8px 100%,
+    8px 0,
+    0 6px,
+    8px 12px,
+    0 18px,
+    8px 24px,
+    0 30px,
+    8px 36px,
+    0 42px,
+    8px 48px,
+    0 54px,
+    8px 60px
+  );
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+@keyframes lift {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -107,6 +118,6 @@ a {
   }
 }
 
-.rise {
-  animation: rise 0.7s ease both;
+.lift {
+  animation: lift 0.45s ease both;
 }

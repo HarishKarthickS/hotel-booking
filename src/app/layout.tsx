@@ -1,43 +1,37 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Bodoni_Moda, Source_Serif_4 } from "next/font/google";
+import { Bungee, Cabin } from "next/font/google";
 import { Folio } from "@/ui/Folio";
 import { Masthead } from "@/ui/Masthead";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const bungee = Bungee({
+  variable: "--font-bungee",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const cabin = Cabin({
+  variable: "--font-cabin",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const barlow = Barlow_Condensed({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Hotel Booking — Shore Issue",
+  title: "Hotel Booking — TWA-style timetable",
   description:
-    "A small inventory of houses with rooms: search nights, read the plates, and hold a stay.",
+    "Four houses, eight rooms: look up nights like an airline fare table.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${sourceSerif.variable} ${barlow.variable} h-full`}
+      className={`${bungee.variable} ${cabin.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
         <Masthead />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 bg-sheet text-navy">{children}</main>
         <Folio />
       </body>
     </html>
