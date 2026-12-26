@@ -2,7 +2,7 @@
 
 Four houses, eight rooms, dates that matter. Inventory is mock, but it runs out. Holds live in this browser only.
 
-Restyle note: the UI follows a **Booking.com-style stay search** (blue header `#003B95`, white cards, Plus Jakarta Sans). Destination, check-in, check-out, and guests sit in one search bar; rooms are priced cards, not a fare table.
+Search by destination, check-in, check-out, and guests, then inspect rooms and their nightly prices.
 
 ![Home search and places](docs/stays-home.png)
 
